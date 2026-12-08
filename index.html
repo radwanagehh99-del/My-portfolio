@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Radwa Nageh — Programming student and aspiring Front-End Developer. Explore projects, skills and certificates.">
+  <meta name="theme-color" content="#101827">
+  <title>Radwa Nageh | Front-End Developer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#0b1220;--panel:#121d30;--panel2:#17243a;--text:#edf3ff;--muted:#a7b4ca;--accent:#8b9cff;--accent2:#57d6c5;--line:rgba(255,255,255,.1);--shadow:0 20px 60px rgba(0,0,0,.25)}
+    *{box-sizing:border-box;scroll-behavior:smooth}
+    body{margin:0;background:radial-gradient(circle at 85% 8%,rgba(87,214,197,.10),transparent 26%),radial-gradient(circle at 5% 25%,rgba(139,156,255,.13),transparent 28%),var(--bg);color:var(--text);font-family:"DM Sans",sans-serif;line-height:1.65}
+    a{color:inherit;text-decoration:none}
+    .container{width:min(1120px,92%);margin:auto}
+    header{position:sticky;top:0;z-index:10;background:rgba(11,18,32,.82);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+    nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .logo{font:700 1.2rem "Space Grotesk";letter-spacing:.4px}.logo span{color:var(--accent2)}
+    .nav-links{display:flex;gap:24px;color:var(--muted);font-size:.92rem}
+    .nav-links a:hover{color:var(--text)}
+    .menu-btn{display:none;background:none;border:1px solid var(--line);color:var(--text);padding:8px 12px;border-radius:10px}
+    .hero{min-height:650px;display:grid;grid-template-columns:1.25fr .75fr;align-items:center;gap:50px;padding:90px 0 80px}
+    .eyebrow{color:var(--accent2);font-weight:700;letter-spacing:2px;text-transform:uppercase;font-size:.78rem}
+    h1,h2,h3{font-family:"Space Grotesk",sans-serif;line-height:1.15}
+    h1{font-size:clamp(3rem,7vw,5.6rem);margin:18px 0}
+    h1 span{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+    .hero p{max-width:620px;color:var(--muted);font-size:1.08rem}
+    .actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 19px;border-radius:12px;font-weight:700;border:1px solid var(--line);transition:.2s}
+    .btn.primary{background:linear-gradient(110deg,var(--accent),#6e83f2);color:#0b1220;border:0}
+    .btn:hover{transform:translateY(-3px)}
+    .hero-card{background:linear-gradient(145deg,rgba(139,156,255,.17),rgba(87,214,197,.08));border:1px solid var(--line);border-radius:28px;padding:28px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+    .hero-card:before{content:"</>";font:700 8rem "Space Grotesk";position:absolute;right:12px;top:10px;color:rgba(255,255,255,.06)}
+    .avatar{width:86px;height:86px;border-radius:24px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;color:#101827;font:700 2rem "Space Grotesk";margin-bottom:25px}
+    .hero-card h3{font-size:1.35rem;margin:0 0 8px}.hero-card p{font-size:.95rem;margin:0}
+    .mini-stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:25px}
+    .stat{background:rgba(8,15,28,.45);border:1px solid var(--line);border-radius:14px;padding:14px}
+    .stat strong{display:block;font:700 1.5rem "Space Grotesk";color:var(--accent2)}
+    .stat small{color:var(--muted)}
+    section{padding:82px 0}
+    .section-head{margin-bottom:34px}.section-head h2{font-size:clamp(2rem,4vw,3rem);margin:8px 0}.section-head p{color:var(--muted);max-width:650px;margin:0}
+    .about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:24px}
+    .panel{background:rgba(18,29,48,.82);border:1px solid var(--line);border-radius:22px;padding:27px}
+    .panel p{color:var(--muted);margin-top:0}
+    .education-line{border-left:2px solid var(--accent2);padding:2px 0 2px 18px}
+    .education-line strong{display:block}.education-line span{color:var(--muted);font-size:.92rem}
+    .skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .skill-card h3{margin:0 0 16px}.tags{display:flex;flex-wrap:wrap;gap:9px}
+    .tag{font-size:.88rem;padding:8px 12px;border-radius:999px;background:rgba(139,156,255,.12);border:1px solid rgba(139,156,255,.2);color:#dce3ff}
+    .tag.learning{background:rgba(87,214,197,.1);border-color:rgba(87,214,197,.22);color:#aaf4e8}
+    .project-card{display:grid;grid-template-columns:.9fr 1.1fr;overflow:hidden;padding:0}
+    .project-visual{min-height:310px;background:linear-gradient(135deg,#171717,#382b16 55%,#c49a45);display:grid;place-items:center;position:relative}
+    .project-visual:before{content:"ملك الجمبري";font:700 clamp(2rem,5vw,3.8rem) "DM Sans";color:#f4d58b;text-shadow:0 5px 25px #000;text-align:center;padding:20px}
+    .project-visual:after{content:"SEAFOOD RESTAURANT WEBSITE";position:absolute;bottom:25px;letter-spacing:3px;font-size:.65rem;color:#f9e7bd}
+    .project-info{padding:30px}.project-info p{color:var(--muted)}
+    .feature-list{display:grid;grid-template-columns:1fr 1fr;gap:8px 18px;color:var(--muted);padding-left:18px}
+    .project-links{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+    .cert-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .cert-card{overflow:hidden;padding:0}
+    .cert-card img{width:100%;height:205px;object-fit:cover;background:#fff;display:block}
+    .cert-content{padding:19px}.cert-content h3{font-size:1.05rem;margin:0 0 8px}.cert-content p{margin:0;color:var(--muted);font-size:.9rem}
+    .activity{display:flex;gap:18px;align-items:flex-start}.activity-icon{width:48px;height:48px;flex:0 0 48px;border-radius:15px;background:rgba(87,214,197,.13);display:grid;place-items:center;color:var(--accent2);font-weight:700}
+    .contact-box{display:flex;align-items:center;justify-content:space-between;gap:25px;flex-wrap:wrap;background:linear-gradient(110deg,rgba(139,156,255,.16),rgba(87,214,197,.1));border:1px solid var(--line);border-radius:24px;padding:32px}
+    .contact-box h2{margin:0 0 8px}.contact-box p{margin:0;color:var(--muted)}
+    footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font-size:.88rem}
+    .footer-inner{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+    @media(max-width:850px){.hero{grid-template-columns:1fr;min-height:auto;padding:75px 0}.hero-card{max-width:520px}.about-grid,.project-card{grid-template-columns:1fr}.skills-grid{grid-template-columns:1fr 1fr}.cert-grid{grid-template-columns:1fr 1fr}}
+    @media(max-width:600px){nav{height:66px}.menu-btn{display:block}.nav-links{display:none;position:absolute;top:66px;left:0;right:0;background:#101a2b;padding:18px 4%;flex-direction:column;gap:14px;border-bottom:1px solid var(--line)}.nav-links.open{display:flex}.hero{padding:60px 0}.skills-grid,.cert-grid{grid-template-columns:1fr}.feature-list{grid-template-columns:1fr}.project-visual{min-height:230px}section{padding:62px 0}.panel{padding:22px}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="container">
+    <nav>
+      <a class="logo" href="#home">RADWA<span>.</span></a>
+      <button class="menu-btn" id="menuBtn" aria-label="Open navigation">Menu</button>
+      <div class="nav-links" id="navLinks">
+        <a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#certificates">Certificates</a><a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="container">
+    <section class="hero" id="home">
+      <div>
+        <div class="eyebrow">Programming Student · Front-End Development</div>
+        <h1>Hi, I'm<br><span>Radwa Nageh.</span></h1>
+        <p>I'm a Programming student at WE Applied Technology School, interested in building responsive, accessible, and user-friendly web experiences. I enjoy turning ideas into practical websites and continuously developing my technical skills.</p>
+        <div class="actions">
+          <a class="btn primary" href="#projects">Explore My Work</a>
+          <a class="btn" href="#contact">Get in Touch</a>
+        </div>
+      </div>
+      <aside class="hero-card">
+        <div class="avatar">RN</div>
+        <h3>Front-End Developer</h3>
+        <p>Programming student focused on web development, practical projects, and continuous learning.</p>
+        <div class="mini-stats">
+          <div class="stat"><strong>03</strong><small>Certificates</small></div>
+          <div class="stat"><strong>01</strong><small>Featured project</small></div>
+        </div>
+      </aside>
+    </section>
+
+    <section id="about">
+      <div class="section-head"><div class="eyebrow">A little about me</div><h2>About Me</h2><p>Learning by building, improving through practice.</p></div>
+      <div class="about-grid">
+        <div class="panel">
+          <p>My name is Radwa Nageh. I'm a third-year Programming student at WE Applied Technology School. I'm interested in Front-End Development and creating clean, responsive websites that offer a smooth user experience.</p>
+          <p>I've worked with HTML, CSS, and JavaScript to build a real website project, and I'm expanding my knowledge of modern front-end tools and development workflows. I also have foundational knowledge of PHP and MySQL.</p>
+          <p>I value continuous learning, problem-solving, and using feedback to make each project better.</p>
+        </div>
+        <div class="panel">
+          <h3>Education</h3>
+          <div class="education-line">
+            <strong>WE Applied Technology School</strong>
+            <span>Programming · Third Year</span>
+          </div>
+          <h3 style="margin-top:28px">Areas of Interest</h3>
+          <div class="tags"><span class="tag">Front-End Development</span><span class="tag">Responsive Websites</span><span class="tag">UI Design</span><span class="tag">Web Technologies</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="section-head"><div class="eyebrow">What I work with</div><h2>Technical Skills</h2><p>Technologies and tools I have studied or am currently learning.</p></div>
+      <div class="skills-grid">
+        <div class="panel skill-card"><h3>Front-End</h3><div class="tags"><span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">JavaScript</span><span class="tag">Bootstrap</span><span class="tag learning">React.js · Learning</span></div></div>
+        <div class="panel skill-card"><h3>Back-End & Database</h3><div class="tags"><span class="tag">PHP</span><span class="tag">MySQL</span></div></div>
+        <div class="panel skill-card"><h3>Development Skills</h3><div class="tags"><span class="tag">Responsive Design</span><span class="tag">Flexbox</span><span class="tag">CSS Grid</span><span class="tag">DOM & Events</span><span class="tag">Git & GitHub</span><span class="tag">AI Tools</span></div></div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="section-head"><div class="eyebrow">Selected work</div><h2>Featured Project</h2><p>A practical website project built with front-end technologies.</p></div>
+      <article class="panel project-card">
+        <div class="project-visual" role="img" aria-label="Dark and gold seafood restaurant website concept"></div>
+        <div class="project-info">
+          <div class="eyebrow">Website Development</div>
+          <h3 style="font-size:1.8rem;margin:10px 0">Malekk El Gambary</h3>
+          <p>An Arabic, right-to-left seafood restaurant website designed to present the restaurant menu in a clear and interactive way. The project includes a responsive layout and an interactive basket for adding menu items and adjusting quantities.</p>
+          <div class="tags"><span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">JavaScript</span></div>
+          <ul class="feature-list"><li>Arabic RTL interface</li><li>Responsive layout</li><li>Interactive food menu</li><li>Basket and quantities</li></ul>
+          <div class="project-links">
+            <a class="btn primary" href="https://radwanagehh99-del.github.io/MALEKK-EL-GAMBARYY/" target="_blank" rel="noopener">Live Demo ↗</a>
+            <a class="btn" href="https://github.com/radwanagehh99-del/MALEKK-EL-GAMBARYY" target="_blank" rel="noopener">GitHub ↗</a>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section id="certificates">
+      <div class="section-head"><div class="eyebrow">Learning & development</div><h2>Certificates</h2><p>Courses completed as part of my continuous learning journey.</p></div>
+      <div class="cert-grid">
+        <article class="panel cert-card">
+          <a href="assets/claude-ai-fluency.jpg" target="_blank"><img src="claude.jpeg" alt="Claude Academy AI Fluency certificate"></a>
+          <div class="cert-content"><h3>AI Fluency: Framework and Foundations</h3><p>Claude Academy · Course Completion Badge · December 2026</p></div>
+        </article>
+        <article class="panel cert-card">
+          <a href="assets/hp-agile-project-management.jpg" target="_blank"><img src="hp.jpeg" alt="HP LIFE Agile Project Management certificate"></a>
+          <div class="cert-content"><h3>Agile Project Management</h3><p>HP LIFE · HP Foundation · December 2026</p></div>
+        </article>
+        <article class="panel cert-card">
+          <a href="assets/iti-html-css.jpg" target="_blank"><img src="html&css.jpeg" alt="ITI Mahara-Tech Learn HTML and CSS certificate"></a>
+          <div class="cert-content"><h3>Learn HTML &amp; CSS</h3><p>ITI Platform · Mahara-Tech · 7 hours, 42 minutes · December 2026</p></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="activities">
+      <div class="section-head"><div class="eyebrow">Events & exposure</div><h2>Activities</h2></div>
+      <div class="panel activity">
+        <div class="activity-icon">EG</div>
+        <div><h3 style="margin:0 0 7px">EduGate Higher Education Exhibition · 2025</h3><p style="margin:0;color:var(--muted)">Attended the EduGate higher education exhibition to explore university programs, educational opportunities, and academic pathways.</p><small style="color:var(--muted)">Attendance · No certificate claimed</small></div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="contact-box">
+        <div><div class="eyebrow">Let's connect</div><h2>Have an opportunity or a project?</h2><p>I'm always interested in learning, collaborating, and growing in web development.</p></div>
+        <div class="actions" style="margin:0">
+          <a class="btn primary" href="mailto:radwanagehh99@gmail.com">Email Me</a>
+          <a class="btn" href="https://github.com/radwanagehh99-del" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+<footer><div class="container footer-inner"><span>© 2026 Radwa Nageh. All rights reserved.</span><span>Designed & built with HTML, CSS and JavaScript.</span></div></footer>
+<script>
+  const menuBtn = document.getElementById('menuBtn');
+  const navLinks = document.getElementById('navLinks');
+  menuBtn.addEventListener('click', () => navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => navLinks.classList.remove('open')));
+</script>
+</body>
+</html>
